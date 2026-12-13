@@ -3,16 +3,200 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>我的主页</title>
+  <meta name="color-scheme" content="light dark">
+  <title>3070987350-blip 的主页</title>
+  <meta name="description" content="我的 GitHub 学习记录，和我觉得好用的免费开源工具。">
   <style>
-    body { font-family: -apple-system, "PingFang SC", sans-serif; max-width: 640px; margin: 80px auto; padding: 0 20px; line-height: 1.7; color: #222; }
-    h1 { font-size: 2em; margin-bottom: 0.2em; }
-    .sub { color: #666; }
+    :root {
+      --bg: #faf8f5; --card: #ffffff; --text: #1f1d1a; --muted: #6b665e;
+      --line: #e8e3da; --accent: #c2562b; --tag: #f3ede4;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614; --card: #211f1c; --text: #eeeae3; --muted: #a39d93;
+        --line: #33302b; --accent: #e8825a; --tag: #2c2925;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.7; -webkit-text-size-adjust: 100%;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 56px 20px 40px; }
+    header { margin-bottom: 40px; }
+    .avatar {
+      width: 72px; height: 72px; border-radius: 50%; display: block;
+      border: 2px solid var(--line); margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(1.6rem, 5vw, 2.3rem); margin: 0 0 6px; line-height: 1.3; }
+    .intro { color: var(--muted); margin: 0; font-size: 1.05rem; }
+    .links { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .links a {
+      color: var(--text); text-decoration: none; font-size: .9rem;
+      border: 1px solid var(--line); background: var(--card);
+      padding: 6px 14px; border-radius: 999px;
+    }
+    .links a:hover { border-color: var(--accent); color: var(--accent); }
+    section { margin-top: 44px; }
+    h2 { font-size: 1.25rem; margin: 0 0 4px; }
+    .sub { color: var(--muted); margin: 0 0 18px; font-size: .95rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .card {
+      display: flex; flex-direction: column; background: var(--card);
+      border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+      color: inherit; text-decoration: none; transition: border-color .15s, transform .15s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card h3 { font-size: 1.05rem; margin: 0 0 6px; }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: .92rem; flex: 1; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag { background: var(--tag); font-size: .78rem; padding: 2px 9px; border-radius: 6px; }
+    .steps { margin: 0; padding-left: 1.3em; }
+    .steps li { margin-bottom: 6px; }
+    .steps code, .note code { background: var(--tag); padding: 1px 6px; border-radius: 5px; font-size: .9em; }
+    .note {
+      background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+      border-radius: 10px; padding: 14px 18px; font-size: .95rem;
+    }
+    footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    @media (max-width: 520px) {
+      .wrap { padding-top: 36px; }
+      .grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <h1>你好，欢迎来到我的主页 👋</h1>
-  <p class="sub">这是我用 GitHub Pages 搭的第一个网页。</p>
-  <p>以后我会在这里放我的作品和笔记。</p>
+<div class="wrap">
+
+  <header>
+    <img class="avatar" src="https://github.com/3070987350-blip.png?size=144" alt="头像" width="72" height="72">
+    <h1>你好，我是 3070987350-blip 👋</h1>
+    <p class="intro">正在学 GitHub 的新手。这里记录我的学习过程，也收集我觉得好用的免费开源工具。</p>
+    <div class="links">
+      <a href="https://github.com/3070987350-blip">我的 GitHub</a>
+      <a href="#tools">好用的工具</a>
+      <a href="#notes">学习笔记</a>
+    </div>
+  </header>
+
+  <section id="tools">
+    <h2>📱 手机和电脑都能用</h2>
+    <p class="sub">免费、开源，iPhone、安卓、Mac、Windows 都有。</p>
+    <div class="grid">
+      <a class="card" href="https://github.com/localsend/localsend">
+        <h3>LocalSend</h3>
+        <p>同一个 Wi-Fi 下，手机和电脑互传文件和照片。安卓、Windows 也能用，相当于跨平台的“隔空投送”。</p>
+        <div class="tags"><span class="tag">传文件</span><span class="tag">⭐ 10 万+</span></div>
+      </a>
+      <a class="card" href="https://github.com/laurent22/joplin">
+        <h3>Joplin</h3>
+        <p>记笔记、写待办。笔记在手机和电脑之间同步，重视隐私。</p>
+        <div class="tags"><span class="tag">笔记</span><span class="tag">⭐ 5.7 万+</span></div>
+      </a>
+      <a class="card" href="https://github.com/bitwarden/clients">
+        <h3>Bitwarden</h3>
+        <p>密码管理器。所有网站的密码由它记，你只要记一个主密码。</p>
+        <div class="tags"><span class="tag">密码</span><span class="tag">安全</span></div>
+      </a>
+      <a class="card" href="https://github.com/videolan/vlc">
+        <h3>VLC</h3>
+        <p>万能播放器，几乎什么格式的视频和音乐都能放。</p>
+        <div class="tags"><span class="tag">播放器</span><span class="tag">老牌</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>💻 电脑上好用</h2>
+    <p class="sub">前三个是 Mac 专用，后面的 Mac 和 Windows 都能用。</p>
+    <div class="grid">
+      <a class="card" href="https://github.com/rxhanson/Rectangle">
+        <h3>Rectangle</h3>
+        <p>用快捷键把窗口一键放到左半屏、右半屏或全屏，开多个窗口时很方便。</p>
+        <div class="tags"><span class="tag">Mac</span><span class="tag">窗口管理</span></div>
+      </a>
+      <a class="card" href="https://github.com/iina/iina">
+        <h3>IINA</h3>
+        <p>为 Mac 设计的视频播放器，界面好看，支持字幕和画中画。</p>
+        <div class="tags"><span class="tag">Mac</span><span class="tag">播放器</span></div>
+      </a>
+      <a class="card" href="https://github.com/marktext/marktext">
+        <h3>MarkText</h3>
+        <p>写 Markdown 的编辑器，边写边显示排版效果。写 README 正好用得上。</p>
+        <div class="tags"><span class="tag">写作</span><span class="tag">⭐ 6.4 万+</span></div>
+      </a>
+      <a class="card" href="https://github.com/obsproject/obs-studio">
+        <h3>OBS Studio</h3>
+        <p>录屏和直播软件，录教程、录游戏都能用。</p>
+        <div class="tags"><span class="tag">录屏</span><span class="tag">直播</span></div>
+      </a>
+      <a class="card" href="https://github.com/keepassxreboot/keepassxc">
+        <h3>KeePassXC</h3>
+        <p>离线的密码管理器，密码只存在你自己电脑上的文件里，不上传网络。</p>
+        <div class="tags"><span class="tag">密码</span><span class="tag">离线</span></div>
+      </a>
+      <a class="card" href="https://github.com/doocs/md">
+        <h3>doocs/md</h3>
+        <p>网页版的微信公众号排版工具，用 Markdown 写完，一键复制到公众号。</p>
+        <div class="tags"><span class="tag">网页版</span><span class="tag">公众号</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>🤖 AI 助手和智能体</h2>
+    <p class="sub">在笔记本上用 AI 聊天、跑智能体的开源软件。</p>
+    <div class="grid">
+      <a class="card" href="https://github.com/CherryHQ/cherry-studio">
+        <h3>Cherry Studio</h3>
+        <p>电脑上的 AI 客户端，一个软件里同时用 Claude、DeepSeek、通义千问等多家模型，还能建自己的智能体。中文界面。</p>
+        <div class="tags"><span class="tag">Mac / Windows</span><span class="tag">⭐ 5.4 万+</span></div>
+      </a>
+      <a class="card" href="https://github.com/ollama/ollama">
+        <h3>Ollama</h3>
+        <p>把 Qwen、DeepSeek 等开源大模型下载到自己电脑上运行，不联网也能用，数据不出电脑。</p>
+        <div class="tags"><span class="tag">本地模型</span><span class="tag">⭐ 19 万+</span></div>
+      </a>
+      <a class="card" href="https://github.com/lobehub/lobehub">
+        <h3>LobeHub</h3>
+        <p>网页版 AI 工作台，手机浏览器也能打开，有很多别人做好的智能体可以直接用。</p>
+        <div class="tags"><span class="tag">网页 / 手机</span><span class="tag">⭐ 8.6 万+</span></div>
+      </a>
+      <a class="card" href="https://github.com/anthropics/claude-code">
+        <h3>Claude Code</h3>
+        <p>能直接在电脑上帮你写代码、改文件、操作 Git 的 AI 助手，我的主页就是它帮忙搭的。</p>
+        <div class="tags"><span class="tag">AI 编程</span><span class="tag">⭐ 15 万+</span></div>
+      </a>
+      <a class="card" href="https://github.com/anthropics/skills">
+        <h3>Agent Skills</h3>
+        <p>给 AI 助手装“技能包”的示例合集，比如做 PPT、处理 Excel 和 PDF。</p>
+        <div class="tags"><span class="tag">AI 技能</span><span class="tag">⭐ 20 万+</span></div>
+      </a>
+      <a class="card" href="https://github.com/modelcontextprotocol/servers">
+        <h3>MCP Servers</h3>
+        <p>让 AI 连接文件、浏览器、数据库等外部工具的“插头”合集。</p>
+        <div class="tags"><span class="tag">AI 扩展</span><span class="tag">⭐ 9 万+</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="notes">
+    <h2>📝 学习笔记：怎么从 GitHub 下载软件</h2>
+    <p class="sub">普通用户不用碰代码，按这几步就行。</p>
+    <ol class="steps">
+      <li>打开项目页面，先看下面的 <code>README</code> 说明。</li>
+      <li>在右侧找到 <strong>Releases</strong>，点进最新版本。</li>
+      <li>在 <strong>Assets</strong> 里按电脑下载：Mac 选 <code>.dmg</code>，Windows 选 <code>.exe</code>，安卓选 <code>.apk</code>。</li>
+      <li>手机版优先去 App Store 或应用商店搜同名软件，更省事。</li>
+    </ol>
+    <p class="note">看项目靠不靠谱：⭐ 星标多、最近有更新、README 写得清楚，一般就比较放心。</p>
+  </section>
+
+  <footer>
+    用 GitHub Pages 免费托管 · 2026
+  </footer>
+
+</div>
 </body>
 </html>
